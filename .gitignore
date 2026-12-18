@@ -1,0 +1,8 @@
+# Large / regenerable
+fits/
+output/
+.Rhistory
+.RData
+.Rproj.user/
+# Note: data/ is NOT ignored, so you can commit a local data pull if
+# FanGraphs blocks requests coming from GitHub's servers.

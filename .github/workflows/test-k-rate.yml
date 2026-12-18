@@ -1,0 +1,32 @@
+name: Test strikeout rate
+
+# Small end-to-end test of the GitHub setup.
+# Actions tab -> "Test strikeout rate" -> "Run workflow".
+on:
+  workflow_dispatch:
+    inputs:
+      run_stan:
+        description: "Also fit the small brms model (installs CmdStan, slower)"
+        type: boolean
+        default: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      RUN_STAN: ${{ inputs.run_stan && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-r-env
+        with:
+          with-stan: ${{ inputs.run_stan && 'true' || 'false' }}
+      - name: Run test
+        run: Rscript test_k_rate.R
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-strikeout-rate
+          path: |
+            output/
+            data/

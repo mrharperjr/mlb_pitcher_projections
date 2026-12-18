@@ -1,0 +1,14 @@
+{
+  "name": "MLB pitcher projections (R + brms + CmdStan)",
+  "image": "ghcr.io/rocker-org/devcontainer/r-ver:4.4",
+  "features": {
+    "ghcr.io/rocker-org/devcontainer-features/rstudio-server:0": {}
+  },
+  "hostRequirements": { "cpus": 4 },
+  "postCreateCommand": "Rscript 00_setup.R",
+  "forwardPorts": [8787],
+  "portsAttributes": { "8787": { "label": "RStudio" } },
+  "customizations": {
+    "vscode": { "extensions": ["REditorSupport.r"] }
+  }
+}
